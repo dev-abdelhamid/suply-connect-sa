@@ -103,10 +103,14 @@
 @layer base {
   html[lang="ar"] {
     font-family: 'Alexandria', 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
   }
   
   html[lang="en"] {
     font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 15px; /* Slightly smaller for English */
+    line-height: 1.7;
   }
   
   * {
@@ -115,6 +119,17 @@
 
   body {
     @apply bg-background text-foreground transition-colors duration-300;
+    @apply leading-relaxed; /* Global relaxed leading */
+  }
+  
+  /* Improved typography for both languages */
+  .arabic-text {
+    @apply leading-relaxed tracking-wide;
+  }
+  
+  .english-text {
+    @apply leading-relaxed tracking-normal;
+    font-size: 0.95em; /* Slightly smaller English text */
   }
 }
 

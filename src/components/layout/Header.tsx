@@ -22,18 +22,31 @@ export const Header: React.FC = () => {
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
       {/* Top Bar */}
       <div className="bg-primary text-white py-2 px-4">
-        <div className="container mx-auto flex justify-between items-center text-sm">
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2">
-              <Phone className="w-4 h-4" />
-              <span>+966 50 123 4567</span>
+        <div className="container mx-auto">
+          <div className="flex flex-row items-center justify-between text-sm">
+            {/* Contact Info - Responsive */}
+            <div className={cn(
+              "flex flex-row items-center gap-6",
+              dir === 'rtl' ? 'flex-row-reverse' : 'flex-row'
+            )}>
+              <div className="hidden md:flex items-center gap-2">
+                <Phone className="w-4 h-4 flex-shrink-0" />
+                <span className="whitespace-nowrap" dir="ltr">+966 50 123 4567</span>
+              </div>
+              <div className="hidden sm:flex items-center gap-2">
+                <Mail className="w-4 h-4 flex-shrink-0" />
+                <span className="whitespace-nowrap" dir="ltr">info@suply.sa</span>
+              </div>
+              <div className="md:hidden text-xs">
+                {language === 'ar' ? 'خدمة العملاء 24/7' : '24/7 Customer Service'}
+              </div>
             </div>
-            <div className="flex items-center gap-2">
-              <Mail className="w-4 h-4" />
-              <span>info@suply.sa</span>
+            
+            {/* Language Switcher */}
+            <div className="flex items-center">
+              <LanguageSwitcher />
             </div>
           </div>
-          <LanguageSwitcher />
         </div>
       </div>
 
